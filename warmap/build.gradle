@@ -1,0 +1,10 @@
+plugins { id 'java'; id 'net.neoforged.moddev' version '2.0.78' }
+version = '1.0.0'
+group = 'warmap'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+neoForge {
+    version = '21.1.77'
+    runs { client { client() } }
+    mods { warmap { sourceSet sourceSets.main } }
+}
