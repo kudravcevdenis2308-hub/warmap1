@@ -1,1 +1,27 @@
+name: Build JAR
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: warmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build with Gradle
+        run: |
+          chmod +x gradlew 2>/dev/null || true
+          if [ -f gradlew ]; then ./gradlew build -x test; else gradle build -x test; fi
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: warmap-jar
+          path: warmap/build/libs/*.jar
